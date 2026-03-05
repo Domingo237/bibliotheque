@@ -3,10 +3,14 @@ package com.example.bibliotheque.models;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Classe représentant un livre dans le catalogue.
@@ -88,4 +92,26 @@ public class Book {
      */
     @Column(name = "added_date")
     private LocalDateTime addedDate;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+    @OneToMany(mappedBy = "book")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<Borrow> borrows = new ArrayList<>();
+
+    @PrePersist
+    public void onCreate() {
+        if (addedDate == null) {
+            addedDate = LocalDateTime.now();
+        }
+        if (totalCopies == null) {
+            totalCopies = 1;
+        }
+        if (availableCopies == null) {
+            availableCopies = totalCopies;
+        }
+    }
 }

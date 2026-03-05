@@ -3,8 +3,11 @@ package com.example.bibliotheque.models;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.springframework.security.core.parameters.P;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Classe représentant une catégorie de livres.
@@ -28,4 +31,8 @@ public class Category {
     private  Long id;
     private  String name;
     private  String description;
+
+    @OneToMany(mappedBy = "category")
+    @EqualsAndHashCode.Exclude
+    private List<Book> books = new ArrayList<>();
 }

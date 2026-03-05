@@ -3,10 +3,14 @@ package com.example.bibliotheque.models;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Classe représentant un membre de la bibliothèque.
@@ -27,6 +31,8 @@ import java.time.LocalDate;
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
+@PrimaryKeyJoinColumn(name = "user_id")
+@EqualsAndHashCode(callSuper = true)
 public class Member extends User {
     /**
      * Numéro unique identifiant le membre dans la bibliothèque.
@@ -40,5 +46,10 @@ public class Member extends User {
     private  String address;
     @Column(name = "birth_date")
     private LocalDate birthdate;
+
+    @OneToMany(mappedBy = "member")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<Borrow> borrows = new ArrayList<>();
 
 }

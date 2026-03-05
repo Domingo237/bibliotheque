@@ -76,4 +76,20 @@ public class Borrow {
      * Montant de la pénalité en cas de retard.
      */
     private Double penalty = 0.0;
+
+    @PrePersist
+    public void onCreate() {
+        if (borrowDate == null) {
+            borrowDate = LocalDateTime.now();
+        }
+        if (expectedReturnDate == null) {
+            expectedReturnDate = borrowDate.plusDays(14);
+        }
+        if (status == null) {
+            status = BorrowStatus.ACTIVE;
+        }
+        if (penalty == null) {
+            penalty = 0.0;
+        }
+    }
 }
